@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StudyAI — Generate summaries, quizzes, flashcards, and study plans instantly with the power of AI." />
+  <meta name="keywords" content="AI study assistant, quiz generator, flashcards, study planner, notes summarizer" />
+  <meta name="author" content="StudyAI" />
+  <title>AI learning — Study Smarter with AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" onclick="showPage('landing')">
+    
+      <span>AI <strong> LEARNING</strong></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features" onclick="showPage('landing')">Features</a></li>
+      <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+      <li><a href="#" onclick="showPage('summarizer')">Summarizer</a></li>
+      <li><a href="#" onclick="showPage('quiz')">Quiz</a></li>
+      <li><a href="#" onclick="showPage('flashcards')">Flashcards</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>  
+      </button><br> <br>
+      
+      <button class="btn btn-primary btn-sm" onclick="showPage('dashboard')">Launch App</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== LANDING PAGE ========== -->
+<div id="page-landing" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-lines"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        AI-Powered Learning — Now Available
+      </div>
+      <h1 class="hero-title reveal">
+        Study Smarter<br />
+        
+      </h1>
+      <p class="hero-sub reveal">
+       Generate summaries, quizes , flashcards, and Study plans instantly.<br>
+       Your Personal AI tutor , Available Now 
+      </p>
+      <div class="hero-actions reveal">
+        <button class="btn btn-primary btn-lg" onclick="showPage('dashboard')">
+          Start Studying
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-lg">Watch Demo</button>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <span class="stat-num" data-target="50000">0</span><span>+</span>
+          <span class="stat-label">Students</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="120">0</span><span>K+</span>
+          <span class="stat-label">Notes Summarized</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="98">0</span><span>%</span>
+          <span class="stat-label">Satisfaction</span>
+        </div>
+      </div>
+    </div>
+    <!-- AI Illustration -->
+    <div class="hero-visual reveal">
+      <div class="ai-brain">
+        <div class="brain-ring ring-1"></div>
+        <div class="brain-ring ring-2"></div>
+        <div class="brain-ring ring-3"></div>
+        <div class="brain-core">
+          <div class="brain-pulse"></div>
+          <span class="brain-icon">🧠</span>
+        </div>
+        <div class="floating-card fc-1">
+          <span>📝</span> Summary ready
+        </div>
+        <div class="floating-card fc-2">
+          <span>✅</span> Quiz generated
+        </div>
+        <div class="floating-card fc-3">
+          <span>🃏</span> 12 Flashcards
+        </div>
+        <div class="floating-card fc-4">
+          <span>📅</span> Plan created
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">What you get</span>
+      <h2>Everything you need to<br /><span class="gradient-text">ace your exams</span></h2>
+      <p>Five AI-powered tools designed to transform how you study — from raw notes to mastery.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal" onclick="showPage('summarizer')">
+        <div class="feature-icon">📝</div>
+        <h3>AI Notes Summarizer</h3>
+        <p>Paste any notes, textbook chapters, or lecture transcripts. Get a clean, structured summary in seconds.</p>
+        <span class="feature-link">Try it →</span>
+      </div>
+      <div class="feature-card reveal" onclick="showPage('quiz')">
+        <div class="feature-icon">❓</div>
+        <h3>Quiz Generator</h3>
+        <p>Auto-generate multiple-choice quizzes from your notes. Track scores and identify weak areas instantly.</p>
+        <span class="feature-link">Try it →</span>
+      </div>
+      <div class="feature-card reveal" onclick="showPage('flashcards')">
+        <div class="feature-icon">🃏</div>
+        <h3>Flashcard Creator</h3>
+        <p>Turn your notes into interactive flashcards with flip animations for active recall practice.</p>
+        <span class="feature-link">Try it →</span>
+      </div>
+      <div class="feature-card reveal" onclick="showPage('planner')">
+        <div class="feature-icon">📅</div>
+        <h3>Study Planner</h3>
+        <p>Break down your syllabus into a day-by-day study plan with deadlines, priorities, and progress bars.</p>
+        <span class="feature-link">Try it →</span>
+      </div>
+      <div class="feature-card reveal" onclick="showPage('progress')">
+        <div class="feature-icon">  📊</div>
+        <h3>Progress Tracker</h3>
+        <p>Visualize your study hours, weekly performance, and completion rates with beautiful charts.</p>
+        <span class="feature-link">Try it →</span>
+      </div>
+      <div class="feature-card reveal" onclick="showPage('dashboard')">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Chat Assistant</h3>
+        <p>Ask anything about your studies. Your always-available tutor that explains concepts in plain language.</p>
+        <span class="feature-link">Try it →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE STRIP -->
+  <section class="quote-section reveal">
+    <div class="quote-inner">
+      <div class="quote-icon">💬</div>
+      <p class="quote-text" id="motivationalQuote">"The secret of getting ahead is getting started."</p>
+      <span class="quote-author" id="quoteAuthor">— Mark Twain</span>
+      <button class="btn btn-ghost btn-sm" onclick="newQuote()">New Quote</button>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section reveal">
+    <div class="cta-inner">
+      <h2>Ready to transform<br /><span class="gradient-text">how you study?</span></h2>
+      <p>Join 50,000+ students already studying smarter with StudyAI.</p>
+      <button class="btn btn-primary btn-lg" onclick="showPage('dashboard')">
+        Get Started Free
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="cta-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+     
+        <span>AI <strong> LEARNING</strong></span>
+      </div>
+      <p>© 2025 AI LEARNING. Built to help students learn better.</p>
+    </div>
+  </footer>
+
+</div><!-- /landing -->
+
+<!-- ========== APP SHELL (Dashboard + Tools) ========== -->
+<div id="page-app" class="page">
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+         <div>
+        <span>AI <strong> LEARNING</strong></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" data-page="dashboard" onclick="showAppPage('dashboard')">
+          <span class="sl-icon">🏠</span><span>Dashboard</span>
+        </a>
+        <a class="sidebar-link" data-page="summarizer" onclick="showAppPage('summarizer')">
+          <span class="sl-icon">📝</span><span>Summarizer</span>
+        </a>
+        <a class="sidebar-link" data-page="quiz" onclick="showAppPage('quiz')">
+          <span class="sl-icon">❓</span><span>Quiz</span>
+        </a>
+        <a class="sidebar-link" data-page="flashcards" onclick="showAppPage('flashcards')">
+          <span class="sl-icon">🃏</span><span>Flashcards</span>
+        </a>
+        <a class="sidebar-link" data-page="planner" onclick="showAppPage('planner')">
+          <span class="sl-icon">📅</span><span>Planner</span>
+        </a>
+        <a class="sidebar-link" data-page="progress" onclick="showAppPage('progress')">
+          <span class="sl-icon">📊</span><span>Progress</span>
+        </a>
+        <a class="sidebar-link" data-page="chatbot" onclick="showAppPage('chatbot')">
+          <span class="sl-icon">🤖</span><span>AI Chat</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="pomodoro-mini" id="pomodoroMini">
+          <span class="pom-icon">🍅</span>
+          <span class="pom-time" id="pomTimerDisplay">25:00</span>
+          <div class="pom-controls">
+            <button onclick="togglePomodoro()" id="pomBtn" title="Start/Pause">▶</button>
+            <button onclick="resetPomodoro()" title="Reset">↺</button>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm sidebar-back" onclick="showPage('landing')">← Back to Home</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()" id="sidebarToggle">☰</button>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+         
+          </button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="app-page active" id="app-dashboard">
+        <div class="welcome-card">
+          <div class="welcome-text">
+            <h2>Welcome back, Student! </h2>
+            <p>You have <strong>3 tasks</strong> due today and a quiz to finish. Let's get to it.</p>
+          </div>
+          <div class="welcome-art">🎓</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:var(--violet-soft)">📚</div>
+            <div>
+              <div class="stat-card-value">14</div>
+              <div class="stat-card-label">Notes Summarized</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:var(--blue-soft)">❓</div>
+            <div>
+              <div class="stat-card-value">87%</div>
+              <div class="stat-card-label">Quiz Avg Score</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:var(--green-soft)">⏱</div>
+            <div>
+              <div class="stat-card-value">32h</div>
+              <div class="stat-card-label">Study Hours</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:var(--pink-soft)">🃏</div>
+            <div>
+              <div class="stat-card-value">156</div>
+              <div class="stat-card-label">Flashcards Made</div>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dash-panel">
+            <h3 class="panel-title">Recent Sessions</h3>
+            <div class="session-list">
+              <div class="session-item">
+                <div class="session-dot" style="background:#7c3aed"></div>
+                <div class="session-info">
+                  <span>Biology Chapter 5</span>
+                  <span class="session-time">2h 15m · Today</span>
+                </div>
+                <span class="session-badge">Summary</span>
+              </div>
+              <div class="session-item">
+                <div class="session-dot" style="background:#3b82f6"></div>
+                <div class="session-info">
+                  <span>World War II Quiz</span>
+                  <span class="session-time">45m · Yesterday</span>
+                </div>
+                <span class="session-badge">Quiz</span>
+              </div>
+              <div class="session-item">
+                <div class="session-dot" style="background:#10b981"></div>
+                <div class="session-info">
+                  <span>Calculus Flashcards</span>
+                  <span class="session-time">1h 30m · Mon</span>
+                </div>
+                <span class="session-badge">Flashcards</span>
+              </div>
+              <div class="session-item">
+                <div class="session-dot" style="background:#f59e0b"></div>
+                <div class="session-info">
+                  <span>Chemistry Planner</span>
+                  <span class="session-time">30m · Sun</span>
+                </div>
+                <span class="session-badge">Planner</span>
+              </div>
+            </div>
+          </div>
+          <div class="dash-panel">
+            <h3 class="panel-title">Daily Goals</h3>
+            <div class="goals-list">
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span>Read Chapter 6</span>
+                  <span class="goal-pct">80%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:80%; background:linear-gradient(90deg,#7c3aed,#3b82f6)"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span>Complete Quiz Set A</span>
+                  <span class="goal-pct">50%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:50%; background:linear-gradient(90deg,#3b82f6,#06b6d4)"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span>Review Flashcards</span>
+                  <span class="goal-pct">100%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:100%; background:linear-gradient(90deg,#10b981,#06b6d4)"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span>Study Planner Update</span>
+                  <span class="goal-pct">20%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:20%; background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUMMARIZER -->
+      <section class="app-page" id="app-summarizer">
+        <div class="tool-header">
+          <h2>📝 AI Notes Summarizer</h2>
+          <p>Paste your notes below and get a structured, concise summary instantly.</p>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-input-panel">
+            <label class="input-label">Your Notes</label>
+            <textarea id="notesInput" class="tool-textarea" placeholder="Paste your notes, lecture transcript, or chapter text here...&#10;&#10;Example: The mitochondria is the powerhouse of the cell. It generates ATP through cellular respiration..."></textarea>
+            <div class="tool-actions">
+              <button class="btn btn-primary" onclick="generateSummary()">
+                <span id="sumBtnText">✨ Generate Summary</span>
+              </button>
+              <button class="btn btn-ghost" onclick="downloadNotes()">⬇ Download PDF</button>
+              <button class="btn btn-ghost" onclick="clearSummarizer()">Clear</button>
+            </div>
+          </div>
+          <div class="tool-output-panel" id="summaryOutput">
+            <div class="output-placeholder"
+              <span>📋</span>
+              <p>Your AI-generated summary will appear here.<br />Paste notes and click "Generate Summary".</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ GENERATOR -->
+      <section class="app-page" id="app-quiz">
+        <div class="tool-header">
+          <h2>❓ Quiz Generator</h2>
+          <p>Turn your notes into a multiple-choice quiz. Test your knowledge and track your score.</p>
+        </div>
+        <div id="quizSetup">
+          <label class="input-label">Paste notes to generate a quiz</label>
+          <textarea id="quizInput" class="tool-textarea" placeholder="Paste your study material here..."></textarea>
+          <button class="btn btn-primary" onclick="generateQuiz()">
+            <span id="quizBtnText">🎯 Generate Quiz</span>
+          </button>
+        </div>
+        <div id="quizArea" style="display:none">
+          <div class="quiz-header">
+            <div class="quiz-meta">
+              Question <span id="currentQ">1</span> of <span id="totalQ">5</span>
+            </div>
+            <div class="quiz-score-display">Score: <span id="quizScore">0</span></div>
+          </div>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+          </div>
+          <div class="quiz-card" id="quizCard">
+            <p class="quiz-question" id="quizQuestion"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+          </div>
+          <button class="btn btn-primary" id="nextQBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+        </div>
+        <div id="quizResult" style="display:none" class="result-card">
+          <div class="result-emoji" id="resultEmoji">🏆</div>
+          <h3>Quiz Complete!</h3>
+          <div class="result-score" id="resultScore"></div>
+          <p id="resultMsg"></p>
+          <button class="btn btn-primary" onclick="retryQuiz()">Try Again</button>
+          <button class="btn btn-ghost" onclick="newQuizFromResult()">New Quiz</button>
+        </div>
+      </section>
+
+      <!-- FLASHCARDS -->
+      <section class="app-page" id="app-flashcards">
+        <div class="tool-header">
+          <h2>🃏 Flashcard Creator</h2>
+          <p>Generate interactive flashcards from your notes for active recall.</p>
+        </div>
+        <div id="flashcardSetup">
+          <label class="input-label">Paste notes to create flashcards</label>
+          <textarea id="flashInput" class="tool-textarea" placeholder="Paste your study material here..."></textarea>
+          <button class="btn btn-primary" onclick="generateFlashcards()">
+            <span id="flashBtnText">🃏 Create Flashcards</span>
+          </button>
+        </div>
+        <div id="flashcardArea" style="display:none">
+          <div class="flashcard-counter">
+            Card <span id="currentCard">1</span> of <span id="totalCards">0</span>
+          </div>
+          <div class="flashcard-scene" onclick="flipCard()">
+            <div class="flashcard" id="flashcard">
+              <div class="flashcard-front">
+                <span class="card-label">QUESTION</span>
+                <p id="flashFront"></p>
+                <span class="tap-hint">Tap to reveal answer</span>
+              </div>
+              <div class="flashcard-back">
+                <span class="card-label">ANSWER</span>
+                <p id="flashBack"></p>
+              </div>
+            </div>
+          </div>
+          <div class="flashcard-nav">
+            <button class="btn btn-ghost" onclick="prevCard()">← Previous</button>
+            <button class="btn btn-ghost" onclick="flipCard()">Flip 🔄</button>
+            <button class="btn btn-ghost" onclick="nextCard()">Next →</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:1rem" onclick="resetFlashcards()">← Generate New</button>
+        </div>
+      </section>
+
+      <!-- PLANNER -->
+      <section class="app-page" id="app-planner">
+        <div class="tool-header">
+          <h2>📅 Study Planner</h2>
+          <p>Organize your study tasks with deadlines and track your progress.</p>
+        </div>
+        <div class="planner-add">
+          <input type="text" id="taskInput" class="tool-input" placeholder="Task name (e.g., Read Chapter 7)" />
+          <input type="date" id="taskDeadline" class="tool-input" />
+          <select id="taskPriority" class="tool-input">
+            <option value="high">🔴 High</option>
+            <option value="medium">🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+          <button class="btn btn-primary" onclick="addTask()">+ Add Task</button>
+        </div>
+        <div class="planner-stats">
+          <span>Total: <strong id="totalTasks">0</strong></span>
+          <span>Completed: <strong id="completedTasks">0</strong></span>
+          <div class="progress-bar" style="flex:1; min-width:120px">
+            <div class="progress-fill" id="plannerProgress" style="width:0%; background:linear-gradient(90deg,#7c3aed,#3b82f6)"></div>
+          </div>
+        </div>
+        <div class="task-list" id="taskList">
+          <div class="empty-state">
+            <span>📋</span>
+            <p>No tasks yet. Add your first study task above!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="app-page" id="app-progress">
+        <div class="tool-header">
+          <h2>📊 Progress Tracker</h2>
+          <p>Visualize your study patterns and performance over time.</p>
+        </div>
+        <div class="progress-overview">
+          <div class="progress-stat-card">
+            <div class="ps-icon">⏱</div>
+            <div class="ps-val">32h</div>
+            <div class="ps-label">This Week</div>
+          </div>
+          <div class="progress-stat-card">
+            <div class="ps-icon">📈</div>
+            <div class="ps-val">+14%</div>
+            <div class="ps-label">vs Last Week</div>
+          </div>
+          <div class="progress-stat-card">
+            <div class="ps-icon">🏆</div>
+            <div class="ps-val">87%</div>
+            <div class="ps-label">Quiz Avg</div>
+          </div>
+          <div class="progress-stat-card">
+            <div class="ps-icon">🔥</div>
+            <div class="ps-val">7</div>
+            <div class="ps-label">Day Streak</div>
+          </div>
+        </div>
+        <div class="chart-panel">
+          <h3 class="panel-title">Weekly Study Hours</h3>
+          <div class="bar-chart" id="studyChart">
+            <!-- Generated by JS -->
+          </div>
+          <div class="chart-labels" id="chartLabels"></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dash-panel">
+            <h3 class="panel-title">Subject Breakdown</h3>
+            <div class="subject-bars" id="subjectBars"></div>
+          </div>
+          <div class="dash-panel">
+            <h3 class="panel-title">Achievements</h3>
+            <div class="achievements-grid" id="achievementsGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI CHATBOT -->
+      <section class="app-page" id="app-chatbot">
+        <div class="tool-header">
+          <h2>🤖 AI Study Assistant</h2>
+          <p>Ask me anything about your studies. I'm powered by real AI — try me!</p>
+        </div>
+        <div class="chat-container" id="chatContainer">
+          <div class="chat-message ai-message">
+            <div class="message-avatar">🤖</div>
+            <div class="message-content">
+              <p>Hi! I'm your AI Study Assistant. Ask me to explain a concept, help you prepare for an exam, create a study plan, or anything else you need help with!</p>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-bar">
+          <textarea id="chatInput" class="chat-input" placeholder="Ask me anything about your studies..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+          <button class="btn btn-primary chat-send" onclick="sendChat()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </div>
+        <div class="chat-suggestions">
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">Explain photosynthesis</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">Help me study for exams</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">Create a study schedule</button>
+          <button class="suggestion-chip" onclick="sendSuggestion(this)">Quiz me on any topic</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <p id="loadingText">Processing your notes...</p>
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<script src="java.js"></script>
+</body>
+</html>
